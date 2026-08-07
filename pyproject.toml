@@ -37,9 +37,26 @@ dependencies = [
 
 [dependency-groups]
 dev = [
+    "pytest-cov>=7.1.0",
     "ruff>=0.15.0",
 ]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "session"
+addopts = "--cov=api --cov=core --cov=database --cov=main --cov-branch --cov-report=term-missing --cov-report=html"
+
+[tool.coverage.run]
+# Tells coverage to track all three folders + main.py
+source = ["api/v2", "core", "database", "main"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = false
+# Omit test files and auto-generated cache/logs from reporting
+omit = [
+    "tests/*",
+    "k6/*",
+    "app.log",
+]
