@@ -25,6 +25,8 @@ app = FastAPI(
     description=f"""
 ### 🔐 Authentication Overview
 
+AWS
+
 All protected endpoints require a valid **JWT access token**.
 
 - Access tokens expire in **5 minutes**
