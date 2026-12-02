@@ -5,7 +5,6 @@ A microservices-ready, multi-tenant SaaS backend for **project member tracking**
 **Live API:** 
 
 - [AWS](http://fastapi-multitenant-alb-2046487364.eu-central-1.elb.amazonaws.com/docs) — ALB + ECR + ECS + CloudWatch + IAM
-- [Linux VPS](http://65.108.80.81.nip.io/docs) —  self-managed Hetzner VPS + NGINX + firewall
 - [Render](https://multi-tenant-saas-fastapi.onrender.com/docs) 
 
 ---
@@ -60,7 +59,7 @@ flowchart LR
 | **Message broker** | [Aiven Kafka](https://aiven.io/kafka) (SSL) |
 | **Caching** | [Upstash](https://upstash.com/) (serverless Redis) |
 | **Auth** | JWT (access/refresh token rotation), [Google OAuth 2.0](https://developers.google.com/identity/protocols/oauth2) |
-| **Infra** | [Docker](https://www.docker.com/) & Docker Compose; DB on [Neon](https://neon.com/); API on Render and also deployed to a self-managed VPS behind NGINX with firewall protection |
+| **Infra** | [Docker](https://www.docker.com/) & Docker Compose; DB on [Neon](https://neon.com/); API on AWS and Render |
 | **Observability** | [Better Stack](https://betterstack.com/) (logs & uptime) / AWS CloudWatch|
 
 ---
@@ -68,7 +67,6 @@ flowchart LR
 ## Deployment
 
 - Deployed on Amazon ECS behind an Application Load Balancer (ALB) at [http://fastapi-multitenant-alb-2046487364.eu-central-1.elb.amazonaws.com/docs](http://fastapi-multitenant-alb-2046487364.eu-central-1.elb.amazonaws.com/docs), with container images pulled from Amazon ECR and centralized logging managed via Amazon CloudWatch.
-- Public API currently available on self-managed VPS deployment maintained at [http://65.108.80.81.nip.io/docs](http://65.108.80.81.nip.io/docs) with NGINX and firewall protection.
 - A parallel deployment on Render at [multi-tenant-saas-fastapi.onrender.com/docs](https://multi-tenant-saas-fastapi.onrender.com/docs).
 
 ---
@@ -76,7 +74,6 @@ flowchart LR
 ## CI/CD
 
 - `ci.yml` runs linting and unit tests on push to `main`/`dev` and on pull requests to `main`.
-- `cd.yml` builds a Docker image, pushes it to GitHub Container Registry (GHCR), and SSHes into the VPS to pull and deploy the updated image via Docker Compose.
 - `cd_aws.yml` builds a Docker image, pushes it to AWS Elastic Container Registry (ECR), and deploys the updated task definition to Amazon Elastic Container Service (ECS).
 - The CI pipeline uses `uv` to install dependencies, run `ruff`, and execute `pytest` with test secrets supplied through GitHub Actions.
 
